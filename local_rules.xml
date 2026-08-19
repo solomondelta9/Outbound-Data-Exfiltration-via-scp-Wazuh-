@@ -1,0 +1,24 @@
+	<group name="local,syslog,audit,">
+
+  <! --
+     Rule 102100 - Outbound Data Exfiltration (scp execution)
+     Detects the execution of scp, commonly used to transfer files to a remote
+     host over an established, encrypted channel.
+
+     DEPENDENCY: Requires execve auditing:
+      -a always,exit -F arch=b64 -S execve -k exec_activity
+    and Wazuh configured to read /var/log/audit/audit.log.
+-->
+<rule id="102100" level="10">
+  <if_sid>80700</if_sid>
+  <field name="audit.key">exec_activity</field>
+  <field name="audit.command">scp</field>
+  <description>Possible data exfiltration: scp executed (file transfer to a remote host)</description>
+  <mitre>
+    <id>T1048</id>
+  </mitre>
+  <group>exfiltration,pci_dss_10.2.7,</group>
+</rule>
+</group>
+
+     
